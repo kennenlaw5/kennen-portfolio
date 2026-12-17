@@ -341,8 +341,10 @@ provider values:
 The production image also enforces `zend.exception_ignore_args=On`; stack frames retain
 safe file and line evidence without serializing argument values.
 
-The production build refuses any base image older than PHP 8.5.12, the release that fixes
-PHP2Shell (CVE-2026-109618, CVE-2026-109619). It also disables
+The production build refuses any base image older than PHP 8.5.14, the latest PHP 8.5
+security release (17 December 2026). The floor first guaranteed 8.5.12, which fixes PHP2Shell
+(CVE-2026-109618, CVE-2026-109619), and now also covers the 8.5.13 and 8.5.14 security
+fixes. It also disables
 `session.upload_progress.enabled` and `fatal_error_backtraces` as defense in depth. Raise
 the version floor whenever a later PHP security release must be guaranteed. Then deploy
 so Render rebuilds on the updated `php:8.5-fpm-bookworm` base.

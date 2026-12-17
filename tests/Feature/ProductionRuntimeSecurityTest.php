@@ -10,9 +10,10 @@ use Tests\TestCase;
 class ProductionRuntimeSecurityTest extends TestCase
 {
     /**
-     * The earliest PHP 8.5 release containing the PHP2Shell fixes (CVE-2026-109618, CVE-2026-109619).
+     * The earliest PHP 8.5 release containing every required security fix, from PHP2Shell
+     * (CVE-2026-109618, CVE-2026-109619) through the 17 December 2026 security release.
      */
-    private const PATCHED_PHP_VERSION = '8.5.12';
+    private const PATCHED_PHP_VERSION = '8.5.14';
 
     /**
      * Ensure the production stage fails before installing dependencies on a stale base image.
@@ -38,7 +39,7 @@ class ProductionRuntimeSecurityTest extends TestCase
         );
         $this->assertTrue(
             version_compare($matches[1][0], self::PATCHED_PHP_VERSION, '>='),
-            'The production PHP version floor must not predate the PHP2Shell security release.',
+            'The production PHP version floor must not predate the required PHP security release.',
         );
         $this->assertLessThan(
             strpos($productionStage, 'RUN composer install'),
